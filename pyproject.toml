@@ -1,0 +1,33 @@
+[project]
+name = "uv-conflict-workspace"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["child-one", "child-two"]
+
+[project.optional-dependencies]
+foo = ["anyio==1.0.0"]
+bar = ["anyio==2.0.0"]
+
+[tool.uv.sources]
+child-one = { workspace = true }
+child-two = { workspace = true }
+
+[tool.uv]
+conflicts = [
+    [
+      { extra = "foo" },
+      { extra = "bar" },
+      { package = "child-one", extra = "foo" },
+      { package = "child-one", extra = "bar" },
+      { package = "child-two", extra = "foo" },
+      { package = "child-two", extra = "bar" },
+    ],
+]
+
+[tool.uv.workspace]
+members = [
+    "child-one",
+    "child-two",
+]
